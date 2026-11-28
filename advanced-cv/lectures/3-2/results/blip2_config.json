@@ -1,0 +1,11 @@
+{
+ "vision_hidden": 1408,
+ "image_size": 224,
+ "patch_size": 14,
+ "num_query_tokens": 32,
+ "qformer_hidden": 768,
+ "qformer_layers": 12,
+ "qformer_heads": 12,
+ "cross_attention_frequency": 2,
+ "llm_hidden": 2560
+}

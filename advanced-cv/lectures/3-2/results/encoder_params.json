@@ -1,0 +1,9 @@
+{
+ "CLIP ViT-L/14-336 (LLaVA-1.5, LLaVA-NeXT)": 303507456,
+ "SigLIP So400m/14 (PaliGemma)": 428225600,
+ "InternViT-300M (InternVL3-1B)": 304012288,
+ "Qwen2-VL ViT + merger": 665271296,
+ "Qwen3-VL-2B ViT + mergers": 406957056,
+ "SigLIP 2 B/16-512 (nanoVLM)": 93520128,
+ "EVA ViT-g/14 (BLIP-2)": 985952256
+}

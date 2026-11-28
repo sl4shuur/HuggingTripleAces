@@ -1,0 +1,63 @@
+{
+ "name": "stage_ab",
+ "stages": "a1+b1",
+ "factor": 4,
+ "projector": "shuffle",
+ "image_tokens": 64,
+ "lr_mp": 0.001,
+ "lr_lm": 2e-05,
+ "train_images": 29000,
+ "labels": "answer",
+ "steps": 1812,
+ "test_loss": 2.091373061394052,
+ "bleu4": 0.31377349365689916,
+ "distinct_captions": 0.972,
+ "gap_zeros": 1.0071241706609726,
+ "gap_noise": 1.4922636300325394,
+ "gap_swap": 1.2090589553117752,
+ "gap_perm": -5.599856376647949e-05,
+ "gap_no_image": 0.7606724053621292,
+ "gap_real_loss": 2.161266401410103,
+ "norm_ratio_init": 37.83918762207031,
+ "norm_ratio_final": 234.61270141601562,
+ "text_kl": 0.16999227026703023,
+ "trainable_params": 373680960,
+ "train_minutes": 7.644073228041331,
+ "minutes": 8.173524757226309,
+ "config": {
+  "name": "stage_ab",
+  "stages": [
+   [
+    "a",
+    1
+   ],
+   [
+    "b",
+    1
+   ]
+  ],
+  "factor": 4,
+  "projector": "shuffle",
+  "lr_mp": 0.001,
+  "lr_lm": 2e-05,
+  "weight_decay": 0.01,
+  "warmup_fraction": 0.03,
+  "min_lr_fraction": 0.1,
+  "batch_size": 32,
+  "train_images": null,
+  "epoch_size": 29000,
+  "labels": "answer",
+  "prompt": "Describe the image.",
+  "max_caption_tokens": 48,
+  "eval_every": 200,
+  "val_images": 256,
+  "test_images": 1000,
+  "gap_examples": 256,
+  "max_new_tokens": 40,
+  "n_samples": 12,
+  "text_kl_captions": 200,
+  "save_checkpoint": true,
+  "seed": 95431,
+  "workers": 12
+ }
+}

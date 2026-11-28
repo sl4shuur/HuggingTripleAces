@@ -1,0 +1,14 @@
+{
+ "Qwen/Qwen3-VL-2B-Instruct": {
+  "vit_depth": 24,
+  "deepstack_visual_indexes": [
+   5,
+   11,
+   17
+  ]
+ },
+ "Qwen/Qwen3.5-4B": {
+  "vit_depth": 24,
+  "deepstack_visual_indexes": []
+ }
+}

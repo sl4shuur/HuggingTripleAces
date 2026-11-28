@@ -1,0 +1,90 @@
+{
+ "checks": {
+  "blocks after layers": [
+   3,
+   7,
+   11,
+   15,
+   19,
+   23,
+   27,
+   31
+  ],
+  "alpha = beta = 0: logits identical": true,
+  "alpha = 0.5: max |logit difference|": 0.194
+ },
+ "table": [
+  {
+   "step": 1,
+   "parameter": "alpha",
+   "|grad|": 0.013038232747931033,
+   "changed": true
+  },
+  {
+   "step": 1,
+   "parameter": "attn",
+   "|grad|": 0.0,
+   "changed": false
+  },
+  {
+   "step": 1,
+   "parameter": "beta",
+   "|grad|": 0.09082368016242981,
+   "changed": true
+  },
+  {
+   "step": 1,
+   "parameter": "ffn",
+   "|grad|": 0.0,
+   "changed": false
+  },
+  {
+   "step": 1,
+   "parameter": "ln1",
+   "|grad|": 0.0,
+   "changed": false
+  },
+  {
+   "step": 1,
+   "parameter": "ln2",
+   "|grad|": 0.0,
+   "changed": false
+  },
+  {
+   "step": 2,
+   "parameter": "alpha",
+   "|grad|": 0.013047446409473196,
+   "changed": true
+  },
+  {
+   "step": 2,
+   "parameter": "attn",
+   "|grad|": 16.406635507941246,
+   "changed": true
+  },
+  {
+   "step": 2,
+   "parameter": "beta",
+   "|grad|": 0.09048243169672787,
+   "changed": true
+  },
+  {
+   "step": 2,
+   "parameter": "ffn",
+   "|grad|": 147.93930525425822,
+   "changed": true
+  },
+  {
+   "step": 2,
+   "parameter": "ln1",
+   "|grad|": 0.0027701852086465806,
+   "changed": true
+  },
+  {
+   "step": 2,
+   "parameter": "ln2",
+   "|grad|": 0.03557460510637611,
+   "changed": true
+  }
+ ]
+}
