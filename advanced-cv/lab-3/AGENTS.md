@@ -26,6 +26,8 @@ These instructions apply to `advanced-cv/lab-3`. Keep this file current as the u
 - Handle manual interruption gracefully: save the current full state to `last.ckpt`, preserve any existing validation-best checkpoint, and skip final evaluation. Account for Lightning converting `KeyboardInterrupt` into `SystemExit`.
 - Use explicit, mutually exclusive `--resume`, `--force`, and `--evaluate-only` modes. Existing runs are protected without a mode flag. Resume preserves the W&B ID and full training state, permits changing only `max_epochs`, and requires an epoch cap above the trained count; give EarlyStopping a fresh patience window while retaining its previous best score. Force replaces only the selected connector's local run directory and starts a new W&B run using script defaults plus CLI overrides.
 - Save training-completion metadata before evaluation so evaluation can be retried independently with `--evaluate-only`.
+- Evaluate Flickr30k test once with `--evaluate-only --split test`, reading a separate test cache (`cache/flickr30k/test`) built with the train/val recipe; test results never replace `result.json`.
+- Evaluate nanoVLM-460M-8k with `/content/evaluate_nanovlm.py` on raw test images (its encoder was not frozen), one 512×512 image without splitting, pinned nanoVLM commit, and the same samples, targets, decoding, and visual gaps as our models.
 
 ## Verification and communication
 
