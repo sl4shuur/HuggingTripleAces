@@ -15,6 +15,18 @@ These instructions apply to `advanced-cv/lab-3`. Keep this file current as the u
 - Keep concepts, data provenance, mathematical definitions, and interpretation in Markdown. Use display LaTeX with `\frac` for fractions, explicit summation limits, and defined notation near the corresponding implementation.
 - Preserve existing behavior, user-selected settings, and valid results unless a change is requested.
 
+## Alignment training decisions
+
+- Keep the notebook as the source of generated runtime files using `%%writefile`. Launch training in separate `!python` processes with `--kind linear` and `--kind mlp` in separate cells, without an experiment loop. Use an abstract `Connector` accepted by the VLM, with separate pixel-shuffle-factor-4 linear and Linear-GELU-Linear implementations.
+- Train only the connector using cached SigLIP features and the frozen original SmolLM2-360M. Target a single A100. Preserve the user's current defaults: batch size 32, gradient accumulation 4, and an eight-epoch cap. Expose training settings as CLI arguments and reuse saved run configurations by default.
+- Use Lightning and W&B entity `public-team`, project `vlm`. Run full training with configurable early stopping and an epoch cap, rather than a one-epoch trial.
+- Validate once per epoch. Keep Lightning's built-in sanity validation; do not add a separate trial training run or execute training, smoke tests, or real cache preparation during implementation.
+- Do not create `HYPOTHESES.md`, as explicitly requested by the user. Record actual examples, steps, and GPU-minutes because independently early-stopped runs can have different budgets.
+- Let process exit release each training process's GPU memory. Do not scan notebook variables, clear notebook outputs at runtime, reset CUDA contexts, or block training on notebook memory counters. An old kernel that still owns GPU allocations must be restarted once when switching to process-based training.
+- Handle manual interruption gracefully: save the current full state to `last.ckpt`, preserve any existing validation-best checkpoint, and skip final evaluation. Account for Lightning converting `KeyboardInterrupt` into `SystemExit`.
+- Use explicit, mutually exclusive `--resume`, `--force`, and `--evaluate-only` modes. Existing runs are protected without a mode flag. Resume preserves the W&B ID and full training state, permits changing only `max_epochs`, and requires an epoch cap above the trained count; give EarlyStopping a fresh patience window while retaining its previous best score. Force replaces only the selected connector's local run directory and starts a new W&B run using script defaults plus CLI overrides.
+- Save training-completion metadata before evaluation so evaluation can be retried independently with `--evaluate-only`.
+
 ## Verification and communication
 
 - Review the diff for duplication and unnecessary complexity. Run available lightweight syntax/type checks and focused checks with synthetic fixtures; keep tests simple and avoid excessive mocking.
