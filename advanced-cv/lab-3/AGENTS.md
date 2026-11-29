@@ -11,6 +11,8 @@ These instructions apply to `advanced-cv/lab-3`. Keep this file current as the u
 - Use `TypedDict` for structured records, examples, batches, and parser diagnostics so that their fields are discoverable. Avoid replacing known schemas with `Any`, bare `dict`, or `dict[str, object]`.
 - Let Python infer local-variable, attribute, and constant types when they are clear from literals, constructors, or function return types. Keep annotations primarily in function signatures and data schemas; add a local annotation only when it resolves a real ambiguity.
 - Keep configurable values in one place.
+- Explain meaningful implementation steps with concise, single-line `#` comments directly above the relevant code, like pseudocode. Separate each comment from preceding code with a blank line, except at the start of a function, method, or class; avoid multi-line comment blocks and narration of obvious statements.
+- Keep concepts, data provenance, mathematical definitions, and interpretation in Markdown. Use display LaTeX with `\frac` for fractions, explicit summation limits, and defined notation near the corresponding implementation.
 - Preserve existing behavior, user-selected settings, and valid results unless a change is requested.
 
 ## Verification and communication
